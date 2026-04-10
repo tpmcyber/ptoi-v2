@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTOI × Belief Agency — Digital Media Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0D0D0D;
+    --off-black: #141414;
+    --panel: #1A1A1A;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.15);
+    --white: #F5F2ED;
+    --muted: rgba(245,242,237,0.45);
+    --gold: #C8A96E;
+    --gold-dim: rgba(200,169,110,0.15);
+    --teal: #2ABFA3;
+    --teal-dim: rgba(42,191,163,0.12);
+    --blue: #3A7BD5;
+    --blue-dim: rgba(58,123,213,0.12);
+    --red: #C4614A;
+    --gray-dim: rgba(255,255,255,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    padding: 48px 48px 0;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .agency-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 0.5px solid var(--gold);
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  .header-hero {
+    padding-bottom: 48px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    line-height: 1.05;
+    color: var(--white);
+    max-width: 760px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item { font-size: 13px; color: var(--muted); }
+  .meta-item strong { color: var(--white); font-weight: 400; }
+
+  /* MAIN */
+  main { padding: 0 48px 80px; }
+
+  /* SECTION */
+  section { padding: 56px 0; border-bottom: 0.5px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .section-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* SLIDER */
+  .slider-block {
+    background: var(--panel);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+
+  .slider-title { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  .slider-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--border-strong);
+    border-radius: 1px;
+    outline: none;
+    margin: 12px 0;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    border: 2px solid var(--black);
+    transition: transform 0.15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  .slider-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* METRICS GRID */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .metric {
+    background: var(--off-black);
+    padding: 24px 20px;
+    transition: background 0.2s;
+  }
+  .metric:hover { background: var(--panel); }
+
+  .metric-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .metric-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .metric-sub { font-size: 11px; color: var(--muted); }
+
+  /* PHASES */
+  .phases { display: flex; flex-direction: column; gap: 2px; }
+
+  .phase {
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .phase-header {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .phase-header:hover { background: var(--gray-dim); }
+
+  .phase-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  .phase-name { font-size: 14px; font-weight: 400; color: var(--white); }
+  .phase-dates { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .phase-budget-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    text-align: right;
+  }
+
+  .phase-body {
+    border-top: 0.5px solid var(--border);
+    padding: 24px;
+    background: var(--gray-dim);
+    display: none;
+  }
+  .phase-body.open { display: block; }
+
+  /* BARS */
+  .bar-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 100px 140px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .bar-row:last-child { border-bottom: none; }
+
+  .bar-platform { font-size: 12px; color: var(--muted); }
+  .bar-track { height: 4px; background: var(--border-strong); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; transition: width 0.4s ease; }
+  .bar-pct { font-size: 12px; color: var(--muted); text-align: center; }
+  .bar-amount { font-size: 12px; color: var(--white); text-align: right; }
+
+  /* PHASE STATS */
+  .phase-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .pstat { font-size: 12px; }
+  .pstat-label { color: var(--muted); }
+  .pstat-val { color: var(--white); font-weight: 500; }
+
+  /* EVENTS */
+  .events { display: flex; flex-direction: column; gap: 1px; }
+
+  .event-row {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 20px;
+    background: var(--off-black);
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .event-row:hover { background: var(--panel); }
+  .event-row.marquee { border-color: var(--gold); }
+
+  .event-date {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .event-month { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: center; }
+
+  .event-name { font-size: 14px; color: var(--white); }
+  .event-detail { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .event-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .tag-marquee { background: var(--gold-dim); color: var(--gold); }
+  .tag-phase { background: var(--blue-dim); color: #7AADF0; }
+
+  /* NOTE */
+  .note {
+    border-left: 2px solid var(--gold);
+    padding: 16px 20px;
+    margin-top: 32px;
+    background: var(--gold-dim);
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .note strong { color: var(--white); font-weight: 400; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .footer-agency {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .footer-note { font-size: 11px; color: var(--muted); }
+
+  /* TOGGLE ARROW */
+  .arrow {
+    font-size: 14px;
+    color: var(--muted);
+    transition: transform 0.25s;
+    display: inline-block;
+  }
+  .arrow.open { transform: rotate(180deg); }
+
+  @media (max-width: 640px) {
+    header, main, footer { padding-left: 20px; padding-right: 20px; }
+    .bar-row { grid-template-columns: 100px 1fr 50px; }
+    .bar-amount { display: none; }
+    .event-row { grid-template-columns: 56px 1fr; }
+    .event-tag { display: none; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <span class="agency-name">Belief Agency</span>
+    <span class="badge">Paid Digital · PTOI</span>
+  </div>
+  <div class="header-hero">
+    <p class="eyebrow">2026 FIFA World Cup · South Sound Campaign</p>
+    <h1>Digital media plan for a <em>historic</em> first</h1>
+    <div class="header-meta">
+      <div class="meta-item">Client <strong>Puyallup Tribe of Indians</strong></div>
+      <div class="meta-item">Flight <strong>May 21 – July 10, 2026</strong></div>
+      <div class="meta-item">Geography <strong>South I-5 / Sound Transit Corridor</strong></div>
+      <div class="meta-item">Platforms <strong>Meta · Google Display · YouTube · Search</strong></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- BUDGET SLIDER -->
+  <section>
+    <p class="section-label">Budget</p>
+    <h2>Set your media investment</h2>
+    <p class="section-desc">Drag to explore how total budget scales reach, impressions, and estimated attendance across all three campaign phases.</p>
+
+    <div class="slider-block">
+      <div class="slider-header">
+        <span class="slider-title">Total paid media budget</span>
+        <span class="slider-value" id="budget-display">$22,500</span>
+      </div>
+      <input type="range" min="15000" max="30000" step="500" value="22500" id="budget-slider">
+      <div class="slider-range"><span>$15,000</span><span>$30,000</span></div>
+    </div>
+
+    <div class="metrics-grid" id="metrics-grid"></div>
+  </section>
+
+  <!-- PHASES -->
+  <section>
+    <p class="section-label">Three-phase structure</p>
+    <h2>How the budget is deployed</h2>
+    <p class="section-desc">A layered approach — broad awareness first, precise retargeting second, brand sentiment last.</p>
+
+    <div class="phases" id="phases"></div>
+
+
+  </section>
+
+  <!-- EVENT CALENDAR -->
+  <section>
+    <p class="section-label">Event calendar</p>
+    <h2>Campaign anchors</h2>
+    <p class="section-desc">Each event shapes creative messaging — from cultural awareness in Phase 1 to event-specific urgency as June approaches.</p>
+
+    <div class="events">
+      <div class="event-row">
+        <div><div class="event-date">May 21</div><div class="event-month">Launch</div></div>
+        <div><div class="event-name">Paid media goes live — awareness phase</div><div class="event-detail">Cultural storytelling · "Know the Tribe" narrative · Broad corridor reach</div></div>
+        <span class="event-tag tag-phase">Phase 1</span>
+      </div>
+      <div class="event-row">
+        <div><div class="event-date">Jun 1</div><div class="event-month">Shift</div></div>
+        <div><div class="event-name">Event-specific creative begins</div><div class="event-detail">Creative pivots to event messaging · Frequency and retarget intensify</div></div>
+        <span class="event-tag tag-phase">Phase 2</span>
+      </div>
+      <div class="event-row">
+        <div><div class="event-date">Jun 12–28</div><div class="event-month">Events</div></div>
+        <div><div class="event-name">Event cluster — 10 events across South Sound venues</div><div class="event-detail">Opening Celebration · Fan Zones · Viewing Parties · Coastal Protocol · Powwow · Stick Game Tournament</div></div>
+        <span class="event-tag tag-phase">Phase 2</span>
+      </div>
+      <div class="event-row marquee">
+        <div><div class="event-date">Jun 19–21</div><div class="event-month">Marquee</div></div>
+        <div><div class="event-name">★ World Cup Powwow</div><div class="event-detail">3-day celebration · Puyallup Tribal Administration · Traditional songs, dances & cultural gathering</div></div>
+        <span class="event-tag tag-marquee">Marquee</span>
+      </div>
+      <div class="event-row marquee">
+        <div><div class="event-date">Jun 26–28</div><div class="event-month">Marquee</div></div>
+        <div><div class="event-name">★ World Cup Stick Game Tournament</div><div class="event-detail">3-day tournament · Puyallup Tribal Administration · Traditional Coast Salish competition</div></div>
+        <span class="event-tag tag-marquee">Marquee</span>
+      </div>
+      <div class="event-row">
+        <div><div class="event-date">Jul 1–10</div><div class="event-month">Thank you</div></div>
+        <div><div class="event-name">Post-event thank you — brand lift phase</div><div class="event-detail">Meta only · Warm engager audience · Event photography · Cultural celebration · No hard CTA</div></div>
+        <span class="event-tag tag-phase">Phase 3</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-agency">Belief Agency × PTOI · 2026 FIFA World Cup Campaign</div>
+  <div class="footer-note">Projections based on South Sound corridor population ~650K · CPM benchmarks current as of Q2 2026</div>
+</footer>
+
+<script>
+function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+function fmtN(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
+  if (n >= 1000) return Math.round(n/1000).toLocaleString() + 'K';
+  return Math.round(n).toLocaleString();
+}
+
+function update(total) {
+  total = parseInt(total);
+  document.getElementById('budget-display').textContent = fmt(total);
+
+  const p2 = Math.round(total * 0.065);
+  const p3 = Math.round(total * 0.065);
+  const p1 = total - p2 - p3;
+
+  const p1_meta = Math.round(p1 * 0.62);
+  const p1_display = Math.round(p1 * 0.24);
+  const p1_yt = Math.round(p1 * 0.09);
+  const p1_search = p1 - p1_meta - p1_display - p1_yt;
+
+  const imp_meta = Math.round((p1_meta / 3.75) * 1000);
+  const imp_display = Math.round((p1_display / 2.80) * 1000);
+  const imp_yt = Math.round((p1_yt / 8.00) * 1000);
+  const imp_geo = Math.round((p2 / 4.50) * 1000);
+  const imp_ty = Math.round((p3 / 4.00) * 1000);
+  const imp_total = imp_meta + imp_display + imp_yt + imp_geo + imp_ty;
+
+  const reach = Math.min(Math.round(imp_meta / 9 + imp_display / 4), 600000);
+  const clicks = Math.round(imp_meta * 0.008 + imp_display * 0.005);
+  const geo_devices = Math.round(p2 / 0.15);
+  const ty_reach = Math.round(imp_ty / 3);
+
+  // Metrics
+  document.getElementById('metrics-grid').innerHTML = [
+    { label: 'Total impressions', val: fmtN(imp_total), sub: 'all phases · all platforms' },
+    { label: 'Unique reach', val: fmtN(reach), sub: 'corridor residents' },
+    { label: 'Avg. frequency', val: '8–12×', sub: 'per person over 50 days' },
+    { label: 'Est. page visits', val: fmtN(clicks), sub: 'puyallupalltogether.org' },
+    { label: 'Billboard retarget', val: fmtN(geo_devices), sub: 'devices captured' },
+    { label: 'Thank-you reach', val: fmtN(ty_reach), sub: 'warm engagers post-event' },
+  ].map(m => `
+    <div class="metric">
+      <div class="metric-label">${m.label}</div>
+      <div class="metric-value">${m.val}</div>
+      <div class="metric-sub">${m.sub}</div>
+    </div>`).join('');
+
+  // Phases
+  const phases = [
+    {
+      num: '01',
+      name: 'Main awareness flight',
+      dates: 'May 21 – Jun 28 · ~38 days',
+      budget: fmt(p1),
+      bars: [
+        { label: 'Meta reach', pct: 62, color: '#3A7BD5', val: fmt(p1_meta) + ' · ' + fmtN(imp_meta) + ' imp.' },
+        { label: 'Google Display', pct: 24, color: '#2ABFA3', val: fmt(p1_display) + ' · ' + fmtN(imp_display) + ' imp.' },
+        { label: 'YouTube pre-roll', pct: 9, color: '#C8A96E', val: fmt(p1_yt) + ' · ' + fmtN(imp_yt) + ' imp.' },
+        { label: 'Search (brand)', pct: 5, color: '#555', val: fmt(p1_search) + ' · brand kw only' },
+      ],
+      stats: [
+        { l: 'Meta CPM', v: '$3.75 avg.' },
+        { l: 'Display CPM', v: '$2.80 avg.' },
+        { l: 'YouTube CPV', v: '$0.03–$0.05' },
+        { l: 'Frequency cap', v: '3× / week' },
+        { l: 'Geography', v: 'Tacoma · Federal Way · Lakewood · Puyallup' },
+      ]
+    },
+    {
+      num: '02',
+      name: 'Billboard retargeting layer',
+      dates: 'Concurrent throughout · Meta only',
+      budget: fmt(p2),
+      bars: [
+        { label: 'Meta retarget', pct: 100, color: '#3A7BD5', val: fmt(p2) + ' · ' + fmtN(imp_geo) + ' imp.' },
+      ],
+      stats: [
+        { l: 'Geofence radius', v: '150–200m per billboard' },
+        { l: 'Device capture window', v: '24 hrs post-exposure' },
+        { l: 'Est. devices captured', v: fmtN(geo_devices) + ' (both locations)' },
+        { l: 'Strategy', v: 'Mirror billboard creative on Meta feed — drive recall' },
+      ]
+    },
+    {
+      num: '03',
+      name: 'Post-event thank you',
+      dates: 'Jul 1 – Jul 10 · 10 days · Meta only',
+      budget: fmt(p3),
+      bars: [
+        { label: 'Meta warm audience', pct: 100, color: '#C8A96E', val: fmt(p3) + ' · ' + fmtN(imp_ty) + ' imp.' },
+      ],
+      stats: [
+        { l: 'Audience', v: 'Everyone who clicked, engaged, or visited site during flight' },
+        { l: 'Estimated reach', v: fmtN(ty_reach) + ' warm engagers' },
+        { l: 'Creative', v: 'Event photography · gratitude message · no hard CTA' },
+        { l: 'Goal', v: 'Brand lift · cultural repositioning · community sentiment' },
+      ]
+    }
+  ];
+
+  document.getElementById('phases').innerHTML = phases.map((p, i) => `
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(${i})">
+        <span class="phase-num">${p.num}</span>
+        <div>
+          <div class="phase-name">${p.name}</div>
+          <div class="phase-dates">${p.dates}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="phase-budget-label">${p.budget}</div>
+          <span class="arrow" id="arrow-${i}">↓</span>
+        </div>
+      </div>
+      <div class="phase-body ${i === 0 ? 'open' : ''}" id="phase-body-${i}">
+        ${p.bars.map(b => `
+          <div class="bar-row">
+            <span class="bar-platform">${b.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%;background:${b.color};"></div></div>
+            <span class="bar-pct">${b.pct}%</span>
+            <span class="bar-amount">${b.val}</span>
+          </div>`).join('')}
+        <div class="phase-stats">
+          ${p.stats.map(s => `<div class="pstat"><span class="pstat-label">${s.l}: </span><span class="pstat-val">${s.v}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+
+  if (document.getElementById('arrow-0')) {
+    document.getElementById('arrow-0').classList.add('open');
+  }
+}
+
+function togglePhase(i) {
+  const body = document.getElementById('phase-body-' + i);
+  const arrow = document.getElementById('arrow-' + i);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+
+document.getElementById('budget-slider').addEventListener('input', function() {
+  update(this.value);
+});
+
+update(22500);
+</script>
+</body>
+</html>
